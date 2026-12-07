@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { Words } from './Words';
 import { CookieSettingsButton } from './privacy/PrivacyProvider';
+import { CopyEmail } from './CopyEmail';
 import s from './Footer.module.css';
 
 const contacts = [
@@ -15,7 +16,7 @@ export function Footer() {
     <div className={`page-frame ${s.dark}`}>
       <div className={s.top}>
         <p>Have a problem worth solving?</p>
-        <a href="mailto:berilberekhya@gmail.com" className={s.email}>berilberekhya@gmail.com <Arrow size={20}/></a>
+        <div className={s.emailRow}><a href="mailto:berilberekhya@gmail.com" className={s.email}>berilberekhya@gmail.com <Arrow size={20}/></a><CopyEmail email="berilberekhya@gmail.com" className={s.copy}/></div>
       </div>
       <div className={s.invitation}>
         <h2 data-motion-title><Words text="You dream it."/><br/><Words text="I build it."/></h2>
@@ -23,7 +24,7 @@ export function Footer() {
       </div>
       <div className={s.contactRow}>
         <p>Useful systems.<br/>A human touch.</p>
-        <div className={s.contacts}>{contacts.map(contact => <a key={contact.name} href={contact.href} target="_blank" rel="noreferrer">{contact.name} <Arrow size={17}/></a>)}<a href="/beril-berekhya-resume.pdf" download>Résumé <Arrow direction="down" size={17}/></a></div>
+        <div className={s.contacts}>{contacts.map(contact => <a key={contact.name} href={contact.href} target="_blank" rel="noreferrer">{contact.name} <Arrow size={17}/></a>)}<a href="/beril-berekhya-resume.pdf" download>Résumé (PDF) <Arrow direction="down" size={17}/></a></div>
       </div>
     </div>
     <div className={s.legal} data-footer-legal>
