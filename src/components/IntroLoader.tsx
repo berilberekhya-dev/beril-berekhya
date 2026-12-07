@@ -125,8 +125,11 @@ function IntroSequence() {
   return <>
     <noscript><style>{'[data-intro-loader]{display:none!important}'}</style></noscript>
     <div ref={overlay} className={s.loader} data-intro-loader data-phase={phase} data-started={started}>
+      <div className={`${s.upper} ${s.accentHalf}`} aria-hidden="true" />
+      <div className={`${s.lower} ${s.accentHalf}`} aria-hidden="true" />
       <div className={s.upper} aria-hidden="true" />
       <div className={s.lower} aria-hidden="true" />
+      <div className={s.ambient} aria-hidden="true" />
       <div className={s.header}>
         <span className={s.signature} aria-hidden="true">beril<span>.</span></span>
         <button type="button" className={s.skip} onClick={() => dismiss.current()} aria-label="Skip opening animation">

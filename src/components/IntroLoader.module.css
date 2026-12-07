@@ -47,3 +47,34 @@
 @media(max-width:700px){.scene{bottom:220px;gap:27px}.loading{bottom:135px;width:calc(100% - 2 * var(--gutter))}.loadingLabel{font-size:15px;margin-bottom:12px}}
 @media(max-height:560px) and (min-width:701px){.scene{bottom:125px}.loading{bottom:75px;width:320px}.loadingLabel{font-size:13px;margin-bottom:8px}}
 @media(max-height:560px) and (max-width:700px){.scene{bottom:160px;gap:12px}.sculpture{width:80px}.loading{bottom:100px}.loadingLabel{font-size:13px;margin-bottom:8px}}
+
+/* Livelier opening: ambient field, glow, sheen, kinetic verbs, and a two-tone curtain that reads against the dark hero. */
+.accentHalf{background:var(--accent);z-index:-2}
+.ambient{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#f5f4f02e 1px,transparent 1.5px) 0 0/26px 26px;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 60% 55% at 50% 48%,#000 0%,transparent 75%);opacity:0;animation:ambientIn 1.2s .1s ease-out forwards,drift 14s linear infinite}
+.sculpture{position:relative}
+.sculpture::before{content:"";position:absolute;inset:-45%;z-index:-1;border-radius:50%;background:radial-gradient(circle,#f36b3259 0%,#f36b321f 35%,transparent 68%);opacity:0;animation:glow 2.4s .35s ease-in-out infinite alternate}
+.sculpture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffffffb3 50%,transparent 62%) 160% 0/250% 100% no-repeat;-webkit-mask:url('/images/social/b-tile.png') center/100% 100% no-repeat;mask:url('/images/social/b-tile.png') center/100% 100% no-repeat;mix-blend-mode:soft-light;animation:sheen 1.5s 1.35s cubic-bezier(.4,0,.2,1) 2}
+.sculpture img{animation:float 3.2s 1.6s ease-in-out infinite alternate}
+.name{animation:copyIn .5s .12s both,trackIn 1.1s .12s cubic-bezier(.22,1,.36,1) both}
+.track{animation:verbs 3.25s .03s cubic-bezier(.76,0,.24,1) both,verbBlur 3.25s .03s linear both}
+.period{display:inline-block;transform-origin:50% 85%}
+.track>span:nth-child(1) .period{animation:pop .55s .2s cubic-bezier(.34,1.8,.5,1) both}
+.track>span:nth-child(2) .period{animation:pop .55s .95s cubic-bezier(.34,1.8,.5,1) both}
+.track>span:nth-child(3) .period{animation:pop .55s 1.8s cubic-bezier(.34,1.8,.5,1) both}
+.track>span:nth-child(4) .period{animation:pop .55s 2.66s cubic-bezier(.34,1.8,.5,1) both}
+.fill{box-shadow:0 0 14px #f36b32b3;position:relative}
+.loader[data-phase="leaving"] .upper{animation:openUpper .7s cubic-bezier(.76,0,.24,1) both}
+.loader[data-phase="leaving"] .lower{animation:openLower .7s cubic-bezier(.76,0,.24,1) both}
+.loader[data-phase="leaving"] .accentHalf{animation-delay:.14s}
+.loader[data-phase="leaving"] .ambient{opacity:0;transition:opacity .25s;animation:none}
+.loader[data-phase="leaving"] .scene{opacity:0;transform:scale(1.06);filter:blur(6px);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1),filter .3s}
+.loader[data-phase="ready"] .sculpture::before{animation:none;opacity:1;transform:scale(1.15);transition:transform .4s}
+@keyframes ambientIn{to{opacity:1}}
+@keyframes drift{to{background-position:26px 52px}}
+@keyframes glow{0%{opacity:.55;transform:scale(.9)}100%{opacity:1;transform:scale(1.08)}}
+@keyframes sheen{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes float{from{transform:translateY(0) rotate(0)}to{transform:translateY(-7px) rotate(-1.5deg)}}
+@keyframes trackIn{from{letter-spacing:.12em}to{letter-spacing:-.035em}}
+@keyframes verbBlur{0%,17%,26%,43%,52%,69%,79%,100%{filter:blur(0)}21.5%,47.5%,74%{filter:blur(5px)}}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@media(max-width:700px){.ambient{background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 85% 50% at 50% 45%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 85% 50% at 50% 45%,#000 0%,transparent 75%)}}

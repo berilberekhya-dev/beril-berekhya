@@ -65,7 +65,7 @@ export default function Home() {
           <div className={s.aboutText}>
             <p className={s.aboutLead}>I like figuring things out.<br />Then making them work.</p>
             {profile.bio.slice(0, 2).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-            <a href={profile.cv} download className="text-link"><span>A little more about me</span><Arrow direction="down" size={20} /></a>
+            <a href={profile.cv} download className="text-link"><span>More in my résumé (PDF)</span><Arrow direction="down" size={20} /></a>
           </div>
         </div>
         <p className={s.aboutContinuation} data-reveal>{profile.bio[2]}</p>
